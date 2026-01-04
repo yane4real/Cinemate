@@ -1,35 +1,54 @@
 # Cinemate
 
-Cinemate is an Expo (React Native) project. Right now the focus is only on email/password login using Firebase. Movie data (TMDB) will be added later.
+Cinemate is a modern movie discovery app built with **Expo (React Native)**, **Firebase**, and the **TMDB API**. It delivers a cinematic browsing experience with a deep black UI, personalized recommendations, and tools to organize what you love, want to watch, and have already seen.
 
-## Run the app
+## ✨ Features
+
+- Email/password authentication backed by Firebase Auth
+- Real-time favorites, watchlist, and “Seen it” collections stored in Firestore
+- Detailed movie view with trailers, cast, and personalized actions
+- Recently viewed carousel that keeps your history handy
+- Polished dark theme, custom typography, and smooth navigation built on React Navigation
+
+## 🧱 Project structure
+
+```
+src/
+  components/     # Reusable UI components and layout primitives
+  config/         # Example config files for Firebase and TMDB keys
+  context/        # Auth, favorites, and library (watchlist/seen) providers
+  navigation/     # Root navigators and screen registration
+  screens/        # App screens: Home, Search, Favorites, Movie Detail, etc.
+  services/       # API clients (TMDB)
+  theme/          # Palette, spacing, typography helpers
+  utils/          # Data normalization helpers
+```
+
+## 🚀 Getting started
+
+### 1. Prerequisites
+
+- [Node.js 18+](https://nodejs.org)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/) (`npm install -g expo-cli`)
+- A Firebase project with Email/Password auth enabled
+- A TMDB developer account and API key
+
+### 2. Install dependencies
 
 ```bash
 npm install
-npm start
 ```
 
-Keep the Expo dev server open and choose the platform you want to test (Android, iOS, or web).
+### 3. Configure Firebase
 
-## Firebase authentication – step by step
-
-1. Go to [https://console.firebase.google.com](https://console.firebase.google.com) and make a new project (for example `cinemate`).
-2. Inside the project, open **Build → Authentication** and press **Get started**, then enable **Email/Password**.
-3. Click the gear icon ▸ **Project settings** ▸ **General** tab.
-4. Scroll to **Your apps**, click **Add app**, choose the **Web** icon (`</>`), and follow the prompts. Firebase will show you a code snippet containing something like:
-
-   ```js
-   const firebaseConfig = {
-     apiKey: '...'
-     // etc
-   };
-   ```
-
-5. In this project, create a new file: `src/config/firebase.js` (this file is listed in `.gitignore` so it stays private). You can start from the included `src/config/firebase.example.js`. Paste the snippet like this:
+1. Visit [Firebase Console](https://console.firebase.google.com/), create a project, and enable **Email/Password** authentication.
+2. Register a Web app and copy the configuration snippet.
+3. Duplicate `src/config/firebase.example.js` to `src/config/firebase.js` and paste your credentials:
 
    ```js
    import { initializeApp } from 'firebase/app';
    import { getAuth } from 'firebase/auth';
+   import { getFirestore } from 'firebase/firestore';
 
    const firebaseConfig = {
      apiKey: 'YOUR_API_KEY',
@@ -43,28 +62,68 @@ Keep the Expo dev server open and choose the platform you want to test (Android,
    const app = initializeApp(firebaseConfig);
 
    export const auth = getAuth(app);
+   export const db = getFirestore(app);
    ```
 
-6. Later, when we hook up the real login logic, we will import `auth` from this file inside the authentication context or screens. For now the project still uses an in-memory mock so nothing will break while the setup is in progress.
+> 🚨 `firebase.js` is gitignored. Keep your keys out of version control.
 
-### Keep your keys safe
+### 4. Configure TMDB
 
-- Never push `src/config/firebase.js` to GitHub.
-- If you share the project, create a safe copy like `src/config/firebase.example.js` without real keys.
-
-That’s all you need right now. Once Firebase auth is wired in, the signup and login screens will start using the real backend.
-
-## TMDB API key setup
-
-1. Create an account at [https://www.themoviedb.org](https://www.themoviedb.org) and verify your email.
-2. Visit **Settings → API** and request an API key (choose the “Developer” key for personal projects). Fill in the required form; approval is usually instant.
-3. Copy the v3 API key. (You do **not** need the v4 token for this app.)
-4. Duplicate `src/config/tmdb.example.js` to `src/config/tmdb.js` and paste your key:
+1. Create or sign in to your TMDB account at [themoviedb.org](https://www.themoviedb.org).
+2. Request a **Developer** API key from **Settings → API**.
+3. Duplicate `src/config/tmdb.example.js` to `src/config/tmdb.js` and set your key:
 
    ```js
-   export const TMDB_API_KEY = 'YOUR_REAL_KEY';
+   export const TMDB_API_KEY = 'YOUR_API_KEY';
    export const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
    ```
 
-5. Keep `tmdb.js` private—it is already listed in `.gitignore`.
-6. Restart Expo after adding the key so the bundler picks up the change.
+### 5. Run the app
+
+```bash
+npm start
+```
+
+Launch the Expo Dev Tools, then press **a** for Android, **i** for iOS, or scan the QR code to open on a physical device.
+
+## 🗃️ Environment & secrets
+
+- `src/config/firebase.js` and `src/config/tmdb.js` contain sensitive keys and are intentionally ignored by Git.
+- Share sanitized examples (`*.example.js`) when distributing the project.
+- Consider storing keys in secure environment variables for production builds.
+
+## 🧪 Testing & quality
+
+- ESLint and TypeScript configuration coming soon.
+- Expo Fast Refresh keeps development feedback quick and iterative.
+
+## 🗺️ Roadmap
+
+- Social auth providers (Google, Apple, etc.)
+- Deeper personalization and smart discovery feeds
+- Offline caching and download support
+- Expanded test coverage and CI pipeline
+
+## 🤝 Contributing
+
+Pull requests are welcome! Please open an issue first to discuss major changes.
+
+1. Fork the project
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m "feat: add amazing feature"`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 🙌 Acknowledgements
+
+- [The Movie Database (TMDB)](https://www.themoviedb.org)
+- [Expo](https://expo.dev)
+- [Firebase](https://firebase.google.com)
+
+---
+
+Built with ❤️ to make movie nights effortless.
